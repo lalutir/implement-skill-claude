@@ -635,6 +635,14 @@ test('every status the workflow can return is handled in SKILL.md', () => {
   for (const s of found) assert.ok(skill.includes('`' + s + '`'), 'SKILL.md does not handle status ' + s)
 })
 
+test('SKILL.md launches a copy of the script from the run directory, not from the skill folder', () => {
+  // The Workflow tool refuses a scriptPath outside the working directory.
+  const skill = read('SKILL.md')
+  assert.match(skill, /scriptPath: "<absolute path to \.claude\/runs\/<slug>\/implement-idea\.js>"/)
+  assert.ok(skill.includes('.claude/runs/<slug>/implement-idea.js'), 'step 3 must copy the script into the run directory')
+  assert.ok(!/scriptPath: "[^"]*skills\/implement/.test(skill), 'scriptPath must not point into the skill folder')
+})
+
 test('every specialist key and every flag is documented in the README', () => {
   const { src } = loadWorkflow()
   const block = src.slice(src.indexOf('const SPECIALISTS = ['), src.indexOf('const STAGE_SKILLS'))

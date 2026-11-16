@@ -38,15 +38,19 @@ Recognise these only as standalone tokens at the very start or very end of what 
 
 **3. Slug, run directory, exclusion.** The slug is short kebab-case from the idea: lowercase, runs of non-alphanumerics become one `-`, at most 40 characters. If `.claude/runs/<slug>` already exists append `-2`, `-3`, and so on; never overwrite an earlier audit trail. Create `.claude/runs/<slug>/`. In a repository, add `.claude/runs/` to the file printed by `git rev-parse --git-path info/exclude` if it is not already there. This keeps the audit trail out of `git status` and out of the pull request without editing any tracked file.
 
+Then copy `implement-idea.js` from this skill's base directory (shown when the skill loads; else `~/.claude/skills/implement/`) to `.claude/runs/<slug>/implement-idea.js`, and note the **absolute** path of that copy. The Workflow tool only loads a `scriptPath` that the session can already read, meaning the working directory or a directory the user added, and the skill folder is usually neither. Copying with a shell command (`cp` / `Copy-Item`) keeps the 70 KB script out of your context and byte-identical; do not retype it. The copy also records exactly which pipeline version ran.
+
 **4. Warn the user.** This is a multi-minute, multi-agent run (roughly 20 to 25 subagents on a clean run, more with restarts). On its own it will create a branch, edit files, run your tests, commit, push, open a pull request and add an entry to CLAUDE.md. Mention `--stop-before-ship` if they want to look first. Then start it without asking again.
 
 ## Run the pipeline
 
-Use the **absolute** path of `implement-idea.js` in this skill's base directory (shown when the skill loads); if it is not shown, expand `~/.claude/skills/implement/implement-idea.js`. Always use `scriptPath`: the workflow registry is built at session start, so `name: "implement-idea"` fails with "Workflow not found" for a file that appeared later.
+Use the **absolute** path of the copy made in step 3, `<working directory>/.claude/runs/<slug>/implement-idea.js`, not the file in the skill folder (a path outside the working directory is refused with "scriptPath must be a script path this tool returned, or a file you can already read"). Always use `scriptPath`: the workflow registry is built at session start, so `name: "implement-idea"` fails with "Workflow not found" for a file that appeared later.
+
+If `Workflow` still refuses the `scriptPath`, Read the copy and pass its full text unchanged as the `script` input instead, with the same `args`. Never edit the script on the way.
 
 ```
 Workflow({
-    scriptPath: "<absolute path to implement-idea.js>",
+    scriptPath: "<absolute path to .claude/runs/<slug>/implement-idea.js>",
     args: {
         idea: "<the user's idea, verbatim, flags removed>",
         slug: "<slug>",

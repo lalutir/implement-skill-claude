@@ -406,6 +406,7 @@ Workflow files have rules the runtime enforces: `meta` must be a pure literal an
 | The skill says the Workflow tool is not available | Set `CLAUDE_CODE_WORKFLOWS=1` (see [Requirements](#requirements)) and restart Claude Code. |
 | `/implement` is not offered | Check that `~/.claude/skills/implement/SKILL.md` exists, the folder is named `implement`, and start a **new** session. |
 | "Workflow not found" | The skill always starts the script by `scriptPath`. If you launch it by name, the registry is built at session start, so restart the session. |
+| "scriptPath must be a script path this tool returned, or a file you can already read" | The Workflow tool refuses a script outside the working directory and the directories you added, and `~/.claude/skills/implement/` is usually neither. The skill copies `implement-idea.js` into `.claude/runs/<slug>/` and starts that copy, with the full script passed inline as a fallback. If you see this error, the session is running an older `SKILL.md`: start a new session. |
 | `install.ps1` is blocked | `powershell -ExecutionPolicy Bypass -File .\install.ps1` |
 | No pull request, `shipped_no_pr` | Install `gh` and run `gh auth login`, or open the pull request with the `compare_url` or `fallback_command` you were given. |
 | The skill asks about uncommitted changes | By design. It would otherwise carry them into the branch and the pull request. Commit, stash or abort. |

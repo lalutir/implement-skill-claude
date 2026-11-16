@@ -1,0 +1,4 @@
+node_modules/
+.claude/runs/
+*.bak-*
+.DS_Store

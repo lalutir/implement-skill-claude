@@ -1,0 +1,22 @@
+# Plugins that provide the skills the /implement specialist passes try to use.
+# Read by install.ps1 and install.sh. The workflow itself never reads this file.
+#
+# One plugin per line, fields separated by a pipe:
+#   plugin | marketplace name | marketplace source | skills it provides (space separated)
+# The marketplace source is what "claude plugin marketplace add" accepts.
+# A line that starts with @builtin lists skills that ship inside Claude Code itself.
+#
+# These are the smallest set that covers every skill named in implement-idea.js:
+# the three bundles already contain a11y-audit, docker-development, terraform-patterns,
+# helm-chart-builder and security-guidance, so those standalone plugins are not needed.
+# tests/ checks that every skill named in implement-idea.js appears below.
+#
+# Sizes, as inspected at version 2.9.0 of the first three plugins: engineering-skills
+# 52 skills, engineering-advanced-skills 80, product-skills 17, karpathy-coder 1 skill
+# plus 1 agent and 1 command. None ships a plugin-level hook or MCP server.
+engineering-skills|claude-code-skills|alirezarezvani/claude-skills|senior-frontend senior-backend senior-devops senior-security ai-security tdd-guide senior-qa code-reviewer adversarial-reviewer a11y-audit
+engineering-advanced-skills|claude-code-skills|alirezarezvani/claude-skills|api-design-reviewer observability-designer database-designer database-schema-designer sql-database-assistant migration-architect performance-profiler ci-cd-pipeline-builder terraform-patterns helm-chart-builder docker-development security-guidance dependency-auditor env-secrets-manager api-test-suite-builder focused-fix pr-review-expert
+product-skills|claude-code-skills|alirezarezvani/claude-skills|ui-design-system ux-researcher-designer
+karpathy-coder|claude-code-skills|alirezarezvani/claude-skills|karpathy-coder karpathy-check
+frontend-design|claude-plugins-official|anthropics/claude-plugins-official|frontend-design
+@builtin|||simplify security-review code-review
